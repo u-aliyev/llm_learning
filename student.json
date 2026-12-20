@@ -1,0 +1,10 @@
+{
+  "name": "Aysel",
+  "age": 28,
+  "skills": [
+    "Python",
+    "SQL"
+  ],
+  "is_active": true,
+  "manager": null
+}

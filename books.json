@@ -1,0 +1,20 @@
+[
+  {
+    "title": "eli ve nino",
+    "author": "Qurban Seid",
+    "price": 15.5,
+    "available": true
+  },
+  {
+    "title": "Atomic Habits",
+    "author": "James Clear",
+    "price": 17,
+    "available": false
+  },
+  {
+    "title": "Shahzade",
+    "author": "Sent",
+    "price": 22,
+    "available": true
+  }
+]
