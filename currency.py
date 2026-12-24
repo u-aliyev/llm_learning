@@ -1,28 +1,38 @@
 import requests
-url_usd = "https://open.er-api.com/v6/latest/USD"
-response_usd = requests.get(url_usd, timeout = 10)
+import os
+import json
 
-print("Status Kodu : ", response_usd.status_code)
+def get_rate(currency):
 
-if response_usd.status_code == 200:
-    data_usd = response_usd.json()
-    usd_azn = data_usd["rates"]["AZN"]
-    print(f"1 USD = {usd_azn} AZN")
-    print(f"100 USD = {100 * usd_azn} AZN")
+    url = f"https://open.er-api.com/v6/latest/{currency}"
+    response = requests.get(url, timeout=10)
+
+    if response.status_code == 200:
+        data = response.json()
+        return data["rates"]["AZN"]
+    else :
+        return None
+
+
+def save_history(currency, amount, result):
+    if os.path.exists('history.json'):
+        with open('history.json', 'r', encoding='utf-8') as f:
+            history = json.load(f)
+    else :
+        history = []
+    record = {"currency": currency, "amount": amount, "result": result}
+    history.append(record)
+
+    with open("history.json", "w", encoding='utf-8') as f:
+        json.dump(history, f, ensure_ascii=False, indent=4)
+
+
+currency = input("Valyuta : ").upper()
+rate = get_rate(currency)
+if rate :
+    amount = float(input("Miqdar : ")) 
+    result = round(rate * amount,2)
+    print(f"{amount} {currency} : {result} AZN")
+    save_history(currency, amount, result)
 else :
-    print("Xeta bas verdi")
-
-
-
-url_eur = "https://open.er-api.com/v6/latest/EUR"
-response_eur = requests.get(url_eur, timeout= 10)
-
-print("Status kodu :", response_eur.status_code)
-
-if response_eur.status_code == 200:
-    data_eur = response_eur.json()
-    eur_azn = data_eur["rates"]["AZN"]
-    print(f"1 EUR = {eur_azn} AZN")
-    print(f"100 EUR = {100 * eur_azn} AZN")
-else :
-    print("Xeta bas verdi")
+    print("bele valuta kodu yoxdur")
